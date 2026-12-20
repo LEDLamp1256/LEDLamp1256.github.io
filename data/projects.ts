@@ -91,6 +91,88 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "cooptdcompanion",
+    title: "Coop TD Companion",
+    status: "active",
+    impact:
+      "Engineered a native macOS companion that converts live emulator frames into tracked battlefield state using computer vision and a locally trained neural network deployed through Core ML. Separated recognition, planning, and execution, with durable transaction tracking that reconciles uncertain actions after runtime failures.",
+    techStack: ["SwiftUI", "Python", "OpenCV", "PyTorch", "Core ML", "ADB"],
+    engineeringEdge: {
+      type: "diagram",
+      label: "Architecture Diagram",
+      caption:
+        "Labeled crops → reproducible PyTorch training and held-out evaluation → Core ML inference. Live frames feed verified recognition and battlefield tracking before the planner admits actions. A persistent transaction ledger carries unresolved actions across process restarts for reconciliation against fresh observations.",
+      imageSrc: "/projects/cooptdcompanion/architecture.png",
+    },
+    links: {},
+  },
+  {
+    id: "careerdossier",
+    title: "CareerDossier",
+    status: "active",
+    impact:
+      "Extended the open-source Dossier application by AienTech with macOS desktop packaging, persistent internship discovery, and application follow-up workflows. Built a manual AI-writing integration with selective profile evidence, reviewed document edits, and transactional version history to protect application data.",
+    techStack: ["TypeScript", "Next.js", "React", "Prisma", "SQLite", "Electron"],
+    engineeringEdge: {
+      type: "diagram",
+      label: "Architecture Diagram",
+      caption:
+        "Custom workflows built on Dossier: discovery refresh → normalized listings and persistent review queue → tracked application. Selected profile evidence and job text become a reviewed prompt for an external AI chat. Imported edits pass claim checks and human review, then a snapshot-validated save records document history and supports guarded undo.",
+      imageSrc: "/projects/careerdossier/architecture.png",
+    },
+    links: {},
+  },
+  {
+    id: "chiikawatogether",
+    title: "Chiikawa Together",
+    status: "active",
+    impact:
+      "Developed a private two-player 3D co-op fan project with host-authoritative gameplay, client prediction, and state reconciliation over ENet. Designed reconnect-safe campaign persistence and automated a verified release pipeline for macOS and Windows builds from the same tagged commit.",
+    techStack: ["Godot", "GDScript", "ENet", "Tailscale", "GitHub Actions", "itch.io"],
+    engineeringEdge: {
+      type: "diagram",
+      label: "Architecture Diagram",
+      caption:
+        "Client inputs → ENet → host validation and simulation → authoritative snapshots and client reconciliation. The host preserves campaign and player state across reconnects using versioned saves and backups. Tagged releases run logic tests, verify both platform exports, and publish through itch.io.",
+      imageSrc: "/projects/chiikawatogether/architecture.png",
+    },
+    links: {},
+  },
+  {
+    id: "gpthud",
+    title: "GPT HUD",
+    status: "active",
+    impact:
+      "Built a native macOS floating panel for ChatGPT with a global keyboard shortcut, multi-display placement, and previous-app focus restoration. Designed the panel lifecycle around a persistent WebKit session, with navigation policy and bounded recovery from web content failures.",
+    techStack: ["Swift", "AppKit", "WebKit", "Carbon", "JavaScript", "XCTest"],
+    engineeringEdge: {
+      type: "diagram",
+      label: "Architecture Diagram",
+      caption:
+        "Global hotkey, Dock reopen, Escape, and Space changes → panel controller → placement, visibility, and focus management. A single NSPanel retains its WKWebView across show/hide cycles. Navigation policy and bounded recovery manage page failures while WebKit preserves session storage.",
+      imageSrc: "/projects/gpthud/architecture.png",
+    },
+    links: {},
+  },
+  {
+    id: "repocheck",
+    title: "RepoCheck",
+    status: "active",
+    impact:
+      "Built a deterministic local repository analyzer with configurable rules, Python AST analysis, conservative Swift lexical analysis, and Git branch and history inspection. Designed a shared analysis pipeline that produces stable, evidence-backed findings and verified it through fixture-based tests and cross-platform CI.",
+    techStack: ["Python", "AST", "Git", "TOML", "unittest", "GitHub Actions"],
+    engineeringEdge: {
+      type: "diagram",
+      label: "Architecture Diagram",
+      caption:
+        "Configuration and repository discovery → Git facts and cached language analysis → file, repository, change, and history rules → deterministically sorted text or JSON findings. Fixture-based tests and CI exercise parsing, Git integration, rule behavior, and distribution packaging.",
+      imageSrc: "/projects/repocheck/architecture.png",
+    },
+    links: {
+      repo: "https://github.com/LEDLamp1256/repo-check",
+    },
+  },
+  {
     id: "budgetingapp",
     title: "Budgeting Web Application",
     status: "archived",
